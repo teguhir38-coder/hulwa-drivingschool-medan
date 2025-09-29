@@ -1,0 +1,759 @@
+/* RESET DASAR */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Ganti font-family sesuai kebutuhan, contoh: 'Poppins', sans-serif */
+    font-family: Arial, sans-serif; 
+}
+
+body {
+    background-color: #fff8f0; /* Warna latar belakang krem muda dari gambar */
+    color: #333;
+    line-height: 1.6;
+}
+
+/* NAVBAR STYLING */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    /* Gunakan warna oranye cerah untuk 'Buana' dan teks nav */
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ff9900; /* Warna oranye terang untuk logo Buana */
+}
+
+.nav-menu a {
+    color: #555;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-menu a.active {
+    color: #ff6600; /* Warna oranye untuk link aktif */
+}
+
+/* HERO SECTION STYLING */
+.hero-section {
+    display: flex;
+    /* Menjaga ruang agar tidak terlalu mepet ke samping */
+    padding: 50px 5%;
+    min-height: 70vh; /* Minimal tinggi agar konten terlihat jelas */
+}
+
+.hero-left, .hero-right {
+    flex: 1; /* Agar kedua kolom memiliki lebar yang sama */
+    padding: 20px;
+}
+
+.hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.main-title {
+    font-size: 200px; /* Ukuran font besar seperti di gambar */
+    font-weight: 800;
+    color: #ff8c00; /* Oranye gelap untuk judul Buana */
+    margin-bottom: 0;
+}
+
+.subtitle {
+    font-size: 50px;
+    font-weight: 700;
+    color: #444;
+    /* Garis bawah tipis seperti di gambar */
+    border-bottom: 3px solid #ff8c00; 
+    padding-bottom: 5px;
+}
+
+.hero-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+
+.hero-text {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #555;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    max-width: 400px; /* Batasi lebar teks agar tidak terlalu panjang */
+}
+
+.highlight {
+    color: #ff6600; /* Warna oranye untuk kata-kata penting */
+    font-weight: bold;
+}
+
+.features {
+    display: flex;
+    flex-wrap: wrap; /* Agar tag turun ke baris baru jika ruang tidak cukup */
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.feature-tag {
+    background-color: #fff;
+    border: 1px solid #ffcc99; /* Border tipis oranye muda */
+    color: #ff8c00;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.car-illustration {
+    /* Area untuk ilustrasi mobil */
+    width: 50%;
+    height: 400px;
+    /* Ganti dengan gambar ilustrasi Anda. Contoh: */
+    /* background-image: url('path/to/car-image.png'); */
+    background-image: url(new.jpg);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+}
+
+
+/* MEDIA QUERIES UNTUK RESPONSIVITAS (Ukuran Tablet dan Mobile) */
+@media (max-width: 900px) {
+    /* Mengubah tata letak menjadi vertikal */
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 5%;
+    }
+
+    .hero-left, .hero-right {
+        padding: 10px 0;
+    }
+    
+    .hero-right {
+        /* Memastikan ilustrasi dan teks di tengah */
+        align-items: center;
+    }
+
+    .main-title {
+        font-size: 80px;
+        margin-top: 20px;
+    }
+    
+    .subtitle {
+        font-size: 20px;
+        margin-bottom: 30px;
+    }
+
+    .hero-text {
+        margin-top: 20px;
+        text-align: center;
+    }
+    
+    .features {
+        justify-content: center; /* Posisikan tag di tengah */
+    }
+    
+    .car-illustration {
+        height: 200px;
+    }
+    
+    /* Navbar: Sembunyikan menu di mobile, hanya tampilkan logo */
+    .nav-menu {
+        display: none;
+    }
+    /* Jika ingin ada tombol menu:
+    .navbar {
+        justify-content: space-between;
+    }
+    */
+}
+
+@media (max-width: 600px) {
+    .main-title {
+        font-size: 60px;
+    }
+
+    .hero-text {
+        font-size: 16px;
+    }
+    
+    .feature-tag {
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+}
+
+/* GALERI SECTION STYLING */
+.gallery-section {
+    padding: 80px 0;
+    background-color: #fff8f0; /* Warna latar belakang sama dengan Hero */
+    text-align: center;
+    overflow: hidden; /* Penting untuk mengontrol tata letak horizontal */
+    position: relative;
+}
+
+.gallery-header {
+    margin-bottom: 50px;
+    position: relative;
+    display: inline-block; /* Agar dot spacer bisa diatur posisinya relatif terhadap header */
+}
+
+.gallery-header h2 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #ff6600; /* Oranye gelap untuk judul */
+    margin-bottom: 5px;
+}
+
+.gallery-header p {
+    color: #777;
+    font-size: 16px;
+}
+
+/* Styling Titik Oranye di sekitar Header */
+.dot-spacer {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: #ffc266; /* Oranye muda */
+    border-radius: 50%;
+}
+
+.top-dot {
+    top: -30px;
+    left: -40px;
+}
+
+.bottom-dot {
+    bottom: -30px;
+    right: -40px;
+}
+
+/* Container Galeri Utama - Menggunakan Flexbox/Grid untuk tampilan horizontal */
+.gallery-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px; /* Jarak antar gambar */
+    padding: 0 5%;
+    /* Atur agar item terlihat di luar batas layar seperti di gambar */
+    overflow-x: auto; 
+    white-space: nowrap; /* Mencegah item turun ke baris baru */
+    -webkit-overflow-scrolling: touch; /* Untuk scroll yang lebih halus di iOS */
+    margin: 0 auto;
+}
+
+.gallery-item {
+    flex: 0 0 300px; /* Ukuran tetap untuk setiap item di desktop */
+    width: 300px;
+    height: 380px;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+    transition: transform 0.3s;
+    /* Efek gambar yang 'masuk' dari kanan hanya berlaku untuk item terakhir yang setengah terlihat */
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Memastikan gambar mengisi area tanpa terdistorsi */
+    display: block;
+}
+
+/* Mengatur item terakhir agar terlihat 'terpotong' di desktop */
+.gallery-container::after {
+    content: '';
+    flex: 0 0 150px; /* Setengah ukuran item */
+    /* Ini hanya untuk padding di ujung, tidak perlu div extra-item jika menggunakan ini */
+}
+
+/* Indikator Dot */
+.gallery-dots {
+    margin-top: 50px;
+}
+
+.dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin: 0 5px;
+    background-color: #ffc266;
+    border-radius: 50%;
+    opacity: 0.5;
+}
+
+.dot.active {
+    opacity: 1;
+    background-color: #ff6600;
+}
+
+/* MEDIA QUERIES UNTUK RESPONSIVITAS GALERI */
+@media (max-width: 900px) {
+    .gallery-section {
+        padding: 50px 0;
+    }
+    
+    .gallery-header h2 {
+        font-size: 30px;
+    }
+
+    /* Di layar yang lebih kecil, kurangi ukuran dan tata letak menjadi lebih horizontal scrollable */
+    .gallery-container {
+        justify-content: flex-start; /* Mulai dari kiri */
+        padding-left: 5%;
+        padding-right: 5%; /* Pastikan ada padding agar gambar pertama tidak mepet */
+    }
+
+    .gallery-item {
+        flex: 0 0 250px; /* Item lebih kecil */
+        width: 250px;
+        height: 320px;
+    }
+    
+    /* Hapus titik-titik oranye yang kecil agar lebih bersih di mobile */
+    .dot-spacer {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .gallery-item {
+        flex: 0 0 80vw; /* Lebar item mengambil 80% dari viewport width */
+        width: 80vw;
+        height: 100vw; /* Buat agak persegi panjang */
+        max-height: 400px; 
+    }
+    
+    .gallery-container {
+        /* Tambahkan jarak padding di awal agar gambar pertama tidak mepet ke pinggir */
+        padding-left: 20px; 
+        padding-right: 20px; 
+    }
+}
+
+/* SERVICES SECTION STYLING */
+.services-section {
+    padding: 80px 5%;
+    background-color: #fff; /* Latar belakang putih */
+}
+
+.services-grid {
+    display: grid;
+    /* Membuat layout 2 kolom yang lebarnya sama */
+    grid-template-columns: 1fr 1fr; 
+    gap: 0; /* Jarak antar grid */
+    max-width: 1100px; /* Batasi lebar maksimal grid */
+    margin: 0 auto;
+}
+
+.service-item {
+    padding: 40px;
+    background-color: #fff;
+    text-align: left;
+    position: relative;
+    /* Garis pembatas tipis abu-abu */
+    border: 1px solid #eee;
+}
+
+/* Hilangkan garis kanan pada kolom kiri dan garis bawah pada baris atas */
+.service-item:nth-child(odd) { 
+    border-right: none;
+}
+
+.service-item:nth-child(1),
+.service-item:nth-child(2) {
+    border-bottom: none;
+}
+
+/* Jika ada 4 item, buat kolom kiri dan kanan */
+.service-item:nth-child(3) {
+    border-right: none;
+}
+
+
+.icon-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.icon-box img {
+    /* Atur jika menggunakan tag <img> asli */
+    width: 40px; 
+    height: 40px;
+}
+
+.service-item h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.service-item p {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.6;
+}
+
+/* MEDIA QUERIES UNTUK RESPONSIVITAS LAYANAN */
+@media (max-width: 768px) {
+    .services-section {
+        padding: 50px 5%;
+    }
+    
+    .services-grid {
+        /* Mengubah layout menjadi 1 kolom vertikal */
+        grid-template-columns: 1fr;
+    }
+    
+    .service-item {
+        padding: 30px;
+        text-align: center;
+        /* Kembalikan semua border dan atur ulang garisnya */
+        border-right: 1px solid #eee !important;
+        border-bottom: 1px solid #eee !important;
+    }
+    
+    /* Hapus border atas pada item pertama (agar tidak double dengan section) */
+    .service-item:first-child {
+        border-top: 1px solid #eee;
+    }
+    
+    /* Hapus border bawah pada item terakhir */
+    .service-item:last-child {
+        border-bottom: 1px solid #eee; /* Dipertahankan untuk memisahkan dengan konten lain */
+    }
+    
+    .icon-box {
+        margin: 0 auto 15px auto; /* Posisikan ikon di tengah */
+    }
+}
+
+@media (max-width: 480px) {
+    .service-item h3 {
+        font-size: 16px;
+    }
+
+    .service-item p {
+        font-size: 13px;
+    }
+}
+
+/* ADVANTAGES SECTION STYLING */
+.advantages-section {
+    padding: 80px 5%;
+   
+}
+
+.advantages-grid {
+    display: grid;
+    /* Membuat layout 2 kolom yang lebarnya sama */
+    grid-template-columns: 1fr 1fr; 
+    /* Jarak vertikal antar item */
+    gap: 20px; 
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.advantage-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 20px 30px;
+    background-color: #fff;
+    /* Bentuk kotak dengan sudut melengkung */
+    border: 1px solid #ddd;
+    border-radius: 15px; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+.advantage-item .icon {
+    /* Menggunakan Flexbox untuk penempatan ikon di kiri */
+    flex-shrink: 0; 
+    width: 30px;
+    height: 30px;
+    margin-right: 15px;
+    /* Ganti background-color jika Anda menggunakan font ikon */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Warna ikon bisa diatur di sini jika menggunakan SVG/Font Icon yang warnanya bisa diubah */
+}
+
+.advantage-item .icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.advantage-item p {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.advantage-item p strong {
+    font-weight: 600;
+}
+
+
+/* MEDIA QUERIES UNTUK RESPONSIVITAS KEUNGGULAN */
+@media (max-width: 768px) {
+    .advantages-section {
+        padding: 50px 5%;
+    }
+    
+    .advantages-grid {
+        /* Mengubah layout menjadi 1 kolom vertikal */
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .advantage-item {
+        padding: 15px 20px;
+    }
+
+    .advantage-item .icon {
+        width: 25px;
+        height: 25px;
+        margin-right: 10px;
+        /* Padding lebih kecil di mobile */
+    }
+
+    .advantage-item p {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .advantage-item {
+        padding: 15px;
+    }
+}
+
+.container-foter {
+height: 10vh;
+background-color: rgb(248, 247, 247);
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.h1-foter {
+font-size: 40px;
+color: white;
+}
+
+/* CTA SECTION STYLING (Hubungi Kami) */
+.cta-section {
+    padding: 80px 5% 120px 5%; /* Padding bawah lebih besar agar ada jarak dengan footer */
+    background-color: #fff8f0; /* Latar belakang krem muda */
+    text-align: center;
+    position: relative;
+}
+
+.cta-header {
+    margin-bottom: 50px;
+    position: relative;
+    display: inline-block;
+}
+
+.cta-header h2 {
+    font-size: 40px;
+    font-weight: 700;
+    color: #ff6600; /* Oranye gelap untuk judul */
+    margin-bottom: 5px;
+}
+
+.cta-header p {
+    color: #777;
+    font-size: 18px;
+}
+
+/* Styling Titik Oranye (sama seperti di Galeri) */
+.cta-section .dot-spacer {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: #ffc266; 
+    border-radius: 50%;
+}
+
+.cta-section .top-dot {
+    top: -30px;
+    left: -40px;
+}
+
+.cta-section .bottom-dot {
+    bottom: 0px;
+    right: -40px;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+    font-size: 16px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.cta-button svg {
+    margin-right: 10px;
+}
+
+.cta-button.primary {
+    background-color: #00cc66; /* Hijau Terang */
+    color: #fff;
+    border: 2px solid #00cc66;
+}
+
+.cta-button.secondary {
+    background-color: #d254dd; /* Hijau Sedang */
+    color: #fff;
+    border: 2px solid #d254dd;
+}
+
+.cta-button:hover {
+    opacity: 0.9;
+}
+
+
+/* FOOTER STYLING */
+.main-footer {
+    background-color: #8b4513; /* Cokelat tua seperti di gambar */
+    color: #f0e68c; /* Kuning muda/Krem untuk teks */
+    padding: 50px 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.footer-grid {
+    display: grid;
+    /* 3 kolom untuk desktop */
+    grid-template-columns: 1.2fr 1fr 1fr; 
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-column {
+    line-height: 1.8;
+}
+
+.footer-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #fff8f0; /* Warna lebih cerah untuk judul */
+}
+
+/* Styling ikon mobil (placeholder) */
+.car-icon::before {
+    content: " "; /* Ganti dengan ikon mobil asli */
+    margin-right: 5px;
+}
+
+.social-link, .contact-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.social-link a, .contact-info a, .address {
+    color: #f0e68c;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.socmed-icon, .whatsapp-icon {
+    /* Atur jika menggunakan tag <img> atau ikon nyata */
+    margin-right: 10px;
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    color: #f0e68c; /* Warna ikon */
+}
+
+.socmed-icon img, .whatsapp-icon img {
+    width: 100%;
+    height: 100%;
+}
+
+
+/* MEDIA QUERIES UNTUK RESPONSIVITAS CTA & FOOTER */
+@media (max-width: 768px) {
+    /* CTA Section */
+    .cta-section {
+        padding: 50px 5% 80px 5%;
+    }
+
+    .cta-buttons {
+        /* Tombol menumpuk vertikal */
+        flex-direction: column; 
+        gap: 15px;
+    }
+
+    .cta-button {
+        width: 80%; /* Lebar tombol 80% */
+        margin: 0 auto;
+        justify-content: center; /* Teks dan ikon di tengah */
+    }
+    
+    .cta-section .dot-spacer {
+        display: none; /* Sembunyikan titik di mobile */
+    }
+
+    /* Footer */
+    .footer-grid {
+        /* Mengubah layout menjadi kolom tunggal */
+        grid-template-columns: 1fr; 
+        gap: 40px;
+    }
+
+    .footer-column {
+        text-align: center;
+    }
+    
+    .social-link, .contact-info {
+        justify-content: center; /* Pusatkan link sosmed dan kontak */
+    }
+    
+    .address {
+        padding: 0 10%; /* Tambahkan padding agar alamat tidak terlalu lebar */
+    }
+}
+
+@media (max-width: 480px) {
+    .cta-button {
+        width: 100%; 
+    }
+}
